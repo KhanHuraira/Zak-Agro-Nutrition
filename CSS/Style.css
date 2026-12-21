@@ -1572,3 +1572,15 @@ img {
     display: none;
   }
 }
+
+/* Lock background scrolling whenever any popup or cart drawer is open */
+html:has(.modal-backdrop:not([hidden]), .cart-backdrop:not([hidden])),
+html:has(.modal-backdrop:not([hidden]), .cart-backdrop:not([hidden])) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.modal-backdrop,
+.cart-backdrop {
+  overscroll-behavior: none;
+}

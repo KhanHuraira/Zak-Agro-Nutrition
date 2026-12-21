@@ -210,6 +210,7 @@ document.addEventListener("DOMContentLoaded", () => {
             src="${imgSrc}"
             alt="${item.name}"
             class="cart-item-thumb ${isFallback ? "is-fallback" : ""}"
+            referrerpolicy="no-referrer"
             onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}'; this.classList.add('is-fallback');"
           />
           <div class="cart-item-info">

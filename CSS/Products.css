@@ -130,39 +130,54 @@
   transform: scale(0.98);
 }
 
-/* Product Image Section (1:1 Square) */
+/* Dynamic Product Image Stage on Cards (Fits Wide, Square & Tall Without Cropping) */
 .product-image-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
-  background: rgba(255, 255, 255, 0.22);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  aspect-ratio: 4 / 3;
+  padding: 14px 14px 10px;
+  background: radial-gradient(
+    circle at 50% 60%,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(232, 242, 233, 0.24) 58%,
+    transparent 100%
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .product-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
   object-position: center;
-  transition: transform 0.5s var(--ease-apple);
+  border-radius: 10px;
+  filter: drop-shadow(0 12px 18px rgba(13, 59, 18, 0.18));
+  transition: transform 0.5s var(--ease-apple), filter 0.4s var(--ease-apple);
 }
 
 .product-card:hover .product-image {
-  transform: scale(1.04);
+  transform: translateY(-4px) scale(1.04);
+  filter: drop-shadow(0 16px 22px rgba(13, 59, 18, 0.24));
 }
 
 .product-image.is-fallback {
   object-fit: contain;
   object-position: center;
-  padding: 28px;
-  background: rgba(255, 255, 255, 0.32);
+  padding: 18px;
+  filter: none;
 }
 
 .product-category-badge {
   position: absolute;
-  top: 12px;
-  left: 12px;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -282,7 +297,7 @@
   animation: revealCard 0.8s var(--ease-apple-spring) 0.1s both;
 }
 
-/* ==================== PRODUCT DETAIL MODAL & APPLE ZOOM TRANSITION ==================== */
+/* ==================== PRODUCT DETAIL MODAL (UNIFIED STICKY SCROLL) ==================== */
 #productDetailModal {
   --zoom-from-x: 0px;
   --zoom-from-y: 18px;
@@ -300,7 +315,9 @@
 
 .product-detail-card {
   position: relative;
+  container-type: inline-size;
   max-width: 560px;
+  height: 85dvh;
   max-height: 85dvh;
   display: flex;
   flex-direction: column;
@@ -358,55 +375,52 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .product-card,
-  .empty-state,
-  #productDetailModal.is-opening,
-  #productDetailModal.is-closing,
-  #productDetailModal.is-opening .product-detail-card,
-  #productDetailModal.is-closing .product-detail-card {
-    animation: none;
-  }
-}
-
-/* Fixed Top Image inside Product Detail Modal */
-.detail-image-wrap {
+/* Top Bar: Category Pill (Left) + Share & Close Circles (Right) */
+.detail-top-bar {
   position: relative;
   flex-shrink: 0;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 230px;
-  background: rgba(255, 255, 255, 0.25);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
-  overflow: hidden;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 8px;
+  transition:
+    background 0.4s var(--ease-apple),
+    border-color 0.4s var(--ease-apple);
+  border-bottom: 1px solid transparent;
 }
 
-.detail-product-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
+.detail-category-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--green-dark);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.56) 100%);
+  backdrop-filter: blur(14px) saturate(190%);
+  -webkit-backdrop-filter: blur(14px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  box-shadow:
+    0 3px 10px rgba(13, 59, 18, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
-.detail-product-image.is-fallback {
-  object-fit: contain;
-  object-position: center;
-  padding: 28px;
-  background: rgba(255, 255, 255, 0.35);
+.detail-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
-/* Round Frosted Glass Share Button at Bottom-Right of Popup Image */
-.detail-share-btn {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  z-index: 3;
-  width: 38px;
-  height: 38px;
+.detail-circle-btn {
+  width: 36px;
+  height: 36px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.88);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.54) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.56) 100%);
   backdrop-filter: blur(16px) saturate(190%);
   -webkit-backdrop-filter: blur(16px) saturate(190%);
   color: var(--green-dark);
@@ -415,33 +429,117 @@
   justify-content: center;
   cursor: pointer;
   box-shadow:
-    0 4px 12px rgba(13, 59, 18, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
-  transition: background 0.28s var(--ease-apple), color 0.28s var(--ease-apple), transform 0.28s var(--ease-apple);
+    0 4px 12px rgba(13, 59, 18, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  transition: background 0.26s var(--ease-apple), color 0.26s var(--ease-apple), transform 0.26s var(--ease-apple);
 }
 
-.detail-share-btn:hover {
+.detail-circle-btn:hover {
   background: linear-gradient(180deg, rgba(30, 128, 38, 0.94) 0%, rgba(18, 86, 24, 0.96) 100%);
   color: #ffffff;
-  transform: scale(1.07);
+  transform: scale(1.06);
 }
 
-.detail-share-btn:active {
+.detail-circle-btn:active {
   transform: scale(0.92);
 }
 
-.detail-share-btn svg {
-  width: 17px;
-  height: 17px;
+.detail-circle-btn svg {
+  width: 16px;
+  height: 16px;
 }
 
-/* Scrollable Middle Content Area (Scrolls Underneath .detail-cart-controls) */
+/* Unified Scrollable Container: Image + Details in ONE Div */
 .detail-content {
+  position: relative;
+  z-index: 1;
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 18px 24px 86px;
+  padding: 0;
+}
+
+/* Sticky Sticker Stage — Fixed Height (Zero Layout Shift / Zero Glitch on Scroll) */
+.detail-sticker-stage {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  width: 100%;
+  height: 210px;
+  background: radial-gradient(
+    ellipse at 50% 62%,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(232, 242, 233, 0.26) 55%,
+    transparent 78%
+  );
+  border-bottom: 1px solid rgba(22, 101, 28, 0.12);
+  pointer-events: none;
+  transition:
+    background 0.34s var(--ease-apple),
+    border-color 0.34s var(--ease-apple);
+}
+
+/* Dynamic Popup Image — Pure GPU Transform (Straight Center ↔ Top-Right) */
+.detail-product-image {
+  position: absolute;
+  top: 5px;
+  right: 18px;
+  width: 340px;
+  height: 200px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 10px;
+  transform-origin: top right;
+  transform: translate3d(calc(188px - 50cqw), 0, 0) scale(1);
+  filter: drop-shadow(0 14px 22px rgba(13, 59, 18, 0.22));
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform, filter;
+  transition:
+    transform 0.46s var(--ease-apple),
+    filter 0.46s var(--ease-apple);
+}
+
+.detail-product-image.is-fallback {
+  object-fit: contain;
+  padding: 12px;
+  filter: none;
+}
+
+/* Scrolled State: Stage stays pinned with zero height shift; image docks top-right */
+.product-detail-card.is-scrolled .detail-sticker-stage {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+.product-detail-card.is-scrolled .detail-product-image {
+  transform: translate3d(0, 8px, 0) scale(0.38);
+  filter: drop-shadow(0 10px 18px rgba(13, 59, 18, 0.26));
+}
+
+.product-detail-card.is-scrolled .detail-title-group {
+  padding-right: 146px;
+}
+
+.product-detail-card.is-scrolled .detail-top-bar {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.56) 100%
+  );
+  border-bottom-color: rgba(22, 101, 28, 0.1);
+}
+
+/* Inner Details Padding Inside the Same Scrollable Container */
+.detail-body-inner {
+  position: relative;
+  z-index: 1;
+  padding: 18px 24px 22px;
+}
+
+.detail-title-group {
+  transition: padding-right 0.42s var(--ease-apple);
 }
 
 .detail-content h2 {
@@ -584,12 +682,10 @@
   margin-bottom: 6px;
 }
 
-/* iOS Liquid Glass Bottom Bar Overlaid Over Scrollable Details (60% Qty + 40% Add to Cart) */
+/* Fixed iOS Liquid Glass Bottom Bar (Own Flex Row - Scrollbar Stops Above It) */
 .detail-cart-controls {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  position: relative;
+  flex-shrink: 0;
   z-index: 4;
   overflow: hidden;
   display: grid;
@@ -712,6 +808,24 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .empty-state,
+  #productDetailModal.is-opening,
+  #productDetailModal.is-closing,
+  #productDetailModal.is-opening .product-detail-card,
+  #productDetailModal.is-closing .product-detail-card {
+    animation: none;
+  }
+
+  .detail-top-bar,
+  .detail-sticker-stage,
+  .detail-product-image,
+  .detail-title-group {
+    transition: none;
+  }
+}
+
 @media (max-width: 640px) {
   .products-grid[data-count="1"],
   .products-grid[data-count="2"] {
@@ -726,18 +840,35 @@
     padding: 0 16px 16px;
   }
 
-  /* 85dvh Popup Height on Mobile Devices */
-  .product-detail-card {
-    height: 85dvh;
-    max-height: 85dvh;
+  .detail-top-bar {
+    padding: 12px 14px 6px;
   }
 
-  .detail-image-wrap {
-    max-height: 185px;
+  .detail-sticker-stage {
+    height: 180px;
   }
 
-  .detail-content {
-    padding: 16px 18px 80px;
+  .detail-product-image {
+    top: 4px;
+    right: 14px;
+    width: calc(100cqw - 28px);
+    height: 170px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 10px;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .product-detail-card.is-scrolled .detail-product-image {
+    transform: translate3d(0, 6px, 0) scale(0.34);
+  }
+
+  .product-detail-card.is-scrolled .detail-title-group {
+    padding-right: 122px;
+  }
+
+  .detail-body-inner {
+    padding: 16px 18px 16px;
   }
 
   .detail-cart-controls {

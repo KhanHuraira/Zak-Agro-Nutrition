@@ -271,6 +271,7 @@ const ZakProducts = (() => {
     selectedProduct = product;
     selectedQty = 1;
 
+    const detailCardEl = modal.querySelector(".product-detail-card");
     const imgEl = document.getElementById("detailProductImage");
     const catEl = document.getElementById("detailProductCategory");
     const nameEl = document.getElementById("detailProductName");
@@ -282,6 +283,7 @@ const ZakProducts = (() => {
     const detailContentEl = modal.querySelector(".detail-content");
 
     const imgSrc = product.image && product.image.trim() ? product.image.trim() : FALLBACK_IMAGE;
+    imgEl.setAttribute("referrerpolicy", "no-referrer");
     imgEl.classList.toggle("is-fallback", imgSrc === FALLBACK_IMAGE);
     imgEl.onerror = () => {
       imgEl.onerror = null;
@@ -308,6 +310,10 @@ const ZakProducts = (() => {
     qtyEl.textContent = "1";
     addBtn.textContent = "Add to Cart";
 
+    if (detailCardEl) {
+      detailCardEl.classList.remove("is-scrolled");
+    }
+
     if (syncUrl && window.history && window.history.replaceState) {
       window.history.replaceState(null, "", `#products/${encodeURIComponent(product.id)}`);
     }
@@ -329,6 +335,8 @@ const ZakProducts = (() => {
     const modal = document.getElementById("productDetailModal");
     if (!modal || modal.hidden || modal.classList.contains("is-closing")) return;
 
+    const detailCardEl = modal.querySelector(".product-detail-card");
+
     if (selectedProduct) {
       const originCard = document.querySelector(
         `.product-card[data-product-id="${CSS.escape(selectedProduct.id)}"]`
@@ -347,6 +355,9 @@ const ZakProducts = (() => {
     closeAnimTimer = setTimeout(() => {
       modal.hidden = true;
       modal.classList.remove("is-closing");
+      if (detailCardEl) {
+        detailCardEl.classList.remove("is-scrolled");
+      }
       selectedProduct = null;
       selectedSize = "";
       closeAnimTimer = null;
@@ -355,12 +366,36 @@ const ZakProducts = (() => {
 
   function bindDetailModalEvents() {
     const modal = document.getElementById("productDetailModal");
+    const detailCardEl = modal ? modal.querySelector(".product-detail-card") : null;
+    const detailContentEl = modal ? modal.querySelector(".detail-content") : null;
     const closeBtn = document.getElementById("closeProductDetailBtn");
     const minusBtn = document.getElementById("detailQtyMinus");
     const plusBtn = document.getElementById("detailQtyPlus");
     const qtyEl = document.getElementById("detailQtyValue");
     const addBtn = document.getElementById("detailAddToCartBtn");
     const shareBtn = document.getElementById("detailShareBtn");
+
+    /* Shift sticker from center hero to top-right badge when scrolling details */
+    if (detailContentEl && detailCardEl) {
+      let scrollTicking = false;
+      detailContentEl.addEventListener(
+        "scroll",
+        () => {
+          if (scrollTicking) return;
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            const top = detailContentEl.scrollTop;
+            if (top > 28) {
+              detailCardEl.classList.add("is-scrolled");
+            } else if (top < 6) {
+              detailCardEl.classList.remove("is-scrolled");
+            }
+            scrollTicking = false;
+          });
+        },
+        { passive: true }
+      );
+    }
 
     if (closeBtn) {
       closeBtn.addEventListener("click", closeProductDetail);
@@ -458,6 +493,7 @@ const ZakProducts = (() => {
                 alt="${product.name}"
                 class="product-image ${isInitialFallback ? "is-fallback" : ""}"
                 loading="lazy"
+                referrerpolicy="no-referrer"
                 onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}'; this.classList.add('is-fallback');"
               />
               <span class="product-category-badge">${product.category}</span>
