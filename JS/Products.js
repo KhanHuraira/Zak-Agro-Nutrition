@@ -10,6 +10,88 @@ const ZakProducts = (() => {
   let toastTimer = null;
   let closeAnimTimer = null;
 
+  function escapeHtml(text) {
+    return String(text || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderMorphText(el, text) {
+    if (!el) return;
+    const parts = String(text || "").split(/(\s+)/);
+    el.innerHTML = parts
+      .map((part) => {
+        if (!part) return "";
+        if (/^\s+$/.test(part)) return part;
+        return `<span class="morph-word">${escapeHtml(part)}</span>`;
+      })
+      .join("");
+  }
+
+  function resetFlipStyles(detailCardEl) {
+    if (!detailCardEl) return;
+    detailCardEl
+      .querySelectorAll(".morph-word, .detail-size-block, .detail-about-block, .detail-benefits-block")
+      .forEach((el) => {
+        el.style.transition = "";
+        el.style.transform = "";
+      });
+  }
+
+  function setScrolledStateWithFlip(detailCardEl, shouldScroll) {
+    if (!detailCardEl) return;
+    const isCurrentlyScrolled = detailCardEl.classList.contains("is-scrolled");
+    if (isCurrentlyScrolled === shouldScroll) return;
+
+    const prefersReducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      detailCardEl.classList.toggle("is-scrolled", shouldScroll);
+      return;
+    }
+
+    const words = Array.from(detailCardEl.querySelectorAll(".detail-title-group .morph-word"));
+    const siblingBlocks = Array.from(
+      detailCardEl.querySelectorAll(
+        ".detail-size-block:not([hidden]), .detail-about-block, .detail-benefits-block"
+      )
+    );
+    const targets = [...words, ...siblingBlocks];
+
+    const firstRects = targets.map((el) => el.getBoundingClientRect());
+
+    targets.forEach((el) => {
+      el.style.transition = "none";
+      el.style.transform = "";
+    });
+
+    detailCardEl.classList.toggle("is-scrolled", shouldScroll);
+    const lastRects = targets.map((el) => el.getBoundingClientRect());
+
+    const movedTargets = [];
+    targets.forEach((el, idx) => {
+      const dx = firstRects[idx].left - lastRects[idx].left;
+      const dy = firstRects[idx].top - lastRects[idx].top;
+      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+        el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+        movedTargets.push({ el, isWord: idx < words.length });
+      }
+    });
+
+    if (movedTargets.length === 0) return;
+
+    void detailCardEl.offsetWidth;
+
+    let wordMoveOrder = 0;
+    movedTargets.forEach(({ el, isWord }) => {
+      const delay = isWord ? Math.min(wordMoveOrder++, 10) * 14 : 0;
+      el.style.transition = `transform 0.46s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`;
+      el.style.transform = "translate3d(0, 0, 0)";
+    });
+  }
+
   function getProductSizes(product) {
     if (!product) return [];
     if (Array.isArray(product.size)) {
@@ -294,8 +376,8 @@ const ZakProducts = (() => {
     imgEl.alt = product.name;
 
     catEl.textContent = product.category;
-    nameEl.textContent = product.name;
-    taglineEl.textContent = product.tagline;
+    renderMorphText(nameEl, product.name);
+    renderMorphText(taglineEl, product.tagline);
 
     const sizes = getProductSizes(product);
     renderSizeRadios(sizes);
@@ -312,6 +394,7 @@ const ZakProducts = (() => {
 
     if (detailCardEl) {
       detailCardEl.classList.remove("is-scrolled");
+      resetFlipStyles(detailCardEl);
     }
 
     if (syncUrl && window.history && window.history.replaceState) {
@@ -357,6 +440,7 @@ const ZakProducts = (() => {
       modal.classList.remove("is-closing");
       if (detailCardEl) {
         detailCardEl.classList.remove("is-scrolled");
+        resetFlipStyles(detailCardEl);
       }
       selectedProduct = null;
       selectedSize = "";
@@ -375,7 +459,6 @@ const ZakProducts = (() => {
     const addBtn = document.getElementById("detailAddToCartBtn");
     const shareBtn = document.getElementById("detailShareBtn");
 
-    /* Shift sticker from center hero to top-right badge when scrolling details */
     if (detailContentEl && detailCardEl) {
       let scrollTicking = false;
       detailContentEl.addEventListener(
@@ -386,9 +469,9 @@ const ZakProducts = (() => {
           requestAnimationFrame(() => {
             const top = detailContentEl.scrollTop;
             if (top > 28) {
-              detailCardEl.classList.add("is-scrolled");
+              setScrolledStateWithFlip(detailCardEl, true);
             } else if (top < 6) {
-              detailCardEl.classList.remove("is-scrolled");
+              setScrolledStateWithFlip(detailCardEl, false);
             }
             scrollTicking = false;
           });
@@ -493,6 +576,7 @@ const ZakProducts = (() => {
                 alt="${product.name}"
                 class="product-image ${isInitialFallback ? "is-fallback" : ""}"
                 loading="lazy"
+                decoding="async"
                 referrerpolicy="no-referrer"
                 onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}'; this.classList.add('is-fallback');"
               />

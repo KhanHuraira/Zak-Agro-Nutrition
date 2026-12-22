@@ -16,29 +16,29 @@
   /* Bright iOS Liquid Glass Surface Tokens (Cards, Modals, Panels & Divs) */
   --glass-bg: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.76) 0%,
-    rgba(252, 254, 252, 0.56) 55%,
-    rgba(255, 255, 255, 0.68) 100%
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(252, 254, 252, 0.58) 55%,
+    rgba(255, 255, 255, 0.7) 100%
   );
   --glass-bg-hover: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.88) 0%,
-    rgba(252, 254, 252, 0.7) 55%,
-    rgba(255, 255, 255, 0.8) 100%
+    rgba(252, 254, 252, 0.72) 55%,
+    rgba(255, 255, 255, 0.82) 100%
   );
   --glass-bg-strong: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.92) 0%,
-    rgba(250, 253, 250, 0.82) 55%,
+    rgba(250, 253, 250, 0.84) 55%,
     rgba(255, 255, 255, 0.88) 100%
   );
   --glass-sub-bg: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.8) 0%,
-    rgba(255, 255, 255, 0.56) 100%
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 255, 255, 0.62) 100%
   );
   --glass-border: rgba(255, 255, 255, 0.86);
-  --glass-blur: blur(22px) saturate(180%) brightness(1.08);
+  --glass-blur: blur(14px) saturate(165%) brightness(1.06);
   --shadow-glass:
     0 10px 28px rgba(13, 59, 18, 0.08),
     0 2px 6px rgba(13, 59, 18, 0.04),
@@ -55,7 +55,7 @@
     rgba(255, 255, 255, 0.62) 100%
   );
   --nav-glass-border: rgba(255, 255, 255, 0.92);
-  --nav-glass-blur: blur(32px) saturate(210%) brightness(1.1);
+  --nav-glass-blur: blur(20px) saturate(190%) brightness(1.08);
   --shadow-liquid:
     0 14px 36px rgba(13, 59, 18, 0.14),
     0 4px 10px rgba(13, 59, 18, 0.06),
@@ -158,11 +158,6 @@ html {
 body {
   font-family: var(--font-body);
   background-color: var(--bg-page);
-  background-image:
-    radial-gradient(circle at 12% 8%, rgba(22, 101, 28, 0.1) 0%, transparent 42%),
-    radial-gradient(circle at 88% 18%, rgba(232, 106, 23, 0.09) 0%, transparent 40%),
-    radial-gradient(circle at 50% 88%, rgba(22, 101, 28, 0.08) 0%, transparent 48%);
-  background-attachment: fixed;
   color: var(--text-main);
   line-height: 1.6;
   min-height: 100vh;
@@ -170,6 +165,20 @@ body {
   padding-top: 16px;
   padding-bottom: 76px;
   -webkit-font-smoothing: antialiased;
+}
+
+/* GPU-Locked Background Layer (Identical Look, Zero Scroll Repaint) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(22, 101, 28, 0.1) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(232, 106, 23, 0.09) 0%, transparent 40%),
+    radial-gradient(circle at 50% 88%, rgba(22, 101, 28, 0.08) 0%, transparent 48%);
+  transform: translateZ(0);
 }
 
 /* ==================== BEHIND-THE-GLASS CIRCULAR MOUSE ORB ==================== */
@@ -233,7 +242,7 @@ img {
 @keyframes revealUp {
   0% {
     opacity: 0;
-    transform: translate3d(0, 34px, 0);
+    transform: translate3d(0, 26px, 0);
   }
   100% {
     opacity: 1;
@@ -244,7 +253,7 @@ img {
 @keyframes revealCard {
   0% {
     opacity: 0;
-    transform: translate3d(0, 42px, 0) scale(0.93);
+    transform: translate3d(0, 30px, 0) scale(0.96);
   }
   100% {
     opacity: 1;
@@ -276,92 +285,70 @@ img {
 
 /* Active Tab Staggered Card & Text Entrance */
 .tab-panel.active .hero-card {
-  animation: revealCard 0.88s var(--ease-apple-spring) 0.04s both;
+  animation: revealCard 0.7s var(--ease-apple-spring) 0.04s both;
 }
 
 .tab-panel.active .hero-content .eyebrow-badge {
-  animation: revealUp 0.78s var(--ease-apple-spring) 0.14s both;
+  animation: revealUp 0.62s var(--ease-apple-spring) 0.1s both;
 }
 
 .tab-panel.active .hero-content h1 {
-  animation: revealUp 0.84s var(--ease-apple-spring) 0.24s both;
+  animation: revealUp 0.66s var(--ease-apple-spring) 0.16s both;
 }
 
 .tab-panel.active .hero-content .hero-subtext {
-  animation: revealUp 0.84s var(--ease-apple-spring) 0.34s both;
+  animation: revealUp 0.66s var(--ease-apple-spring) 0.22s both;
 }
 
 .tab-panel.active .hero-content .hero-actions {
-  animation: revealUp 0.84s var(--ease-apple-spring) 0.44s both;
+  animation: revealUp 0.66s var(--ease-apple-spring) 0.28s both;
 }
 
 .tab-panel.active .logo-showcase-card {
-  animation: revealCard 0.9s var(--ease-apple-spring) 0.28s both;
+  animation: revealCard 0.72s var(--ease-apple-spring) 0.18s both;
 }
 
 .tab-panel.active .highlight-card {
-  animation: revealCard 0.84s var(--ease-apple-spring) both;
+  animation: revealCard 0.66s var(--ease-apple-spring) both;
 }
 
 .tab-panel.active .highlight-card:nth-child(1) {
-  animation-delay: 0.34s;
+  animation-delay: 0.2s;
 }
 
 .tab-panel.active .highlight-card:nth-child(2) {
-  animation-delay: 0.46s;
+  animation-delay: 0.28s;
 }
 
 .tab-panel.active .highlight-card:nth-child(3) {
-  animation-delay: 0.58s;
+  animation-delay: 0.36s;
 }
 
 .tab-panel.active .section-header .eyebrow-badge {
-  animation: revealUp 0.75s var(--ease-apple-spring) 0.05s both;
+  animation: revealUp 0.56s var(--ease-apple-spring) 0.04s both;
 }
 
 .tab-panel.active .section-header h2 {
-  animation: revealUp 0.8s var(--ease-apple-spring) 0.14s both;
+  animation: revealUp 0.6s var(--ease-apple-spring) 0.1s both;
 }
 
 .tab-panel.active .section-header .section-desc {
-  animation: revealUp 0.8s var(--ease-apple-spring) 0.22s both;
+  animation: revealUp 0.6s var(--ease-apple-spring) 0.16s both;
 }
 
 .tab-panel.active .catalog-controls {
-  animation: revealUp 0.8s var(--ease-apple-spring) 0.26s both;
+  animation: revealUp 0.6s var(--ease-apple-spring) 0.18s both;
 }
 
+/* Lighter, Single-Pass Entrance for Contact & About Cards */
 .tab-panel.active .contact-form-card,
 .tab-panel.active .about-story-card {
-  animation: revealCard 0.86s var(--ease-apple-spring) 0.16s both;
+  animation: revealCard 0.58s var(--ease-apple-spring) 0.08s both;
 }
 
 .tab-panel.active .info-card,
 .tab-panel.active .location-card {
-  animation: revealCard 0.86s var(--ease-apple-spring) 0.28s both;
-}
-
-.tab-panel.active .about-brand-banner,
-.tab-panel.active .info-card h3,
-.tab-panel.active .location-card h3 {
-  animation: revealUp 0.78s var(--ease-apple-spring) 0.24s both;
-}
-
-.tab-panel.active .about-story-card > p,
-.tab-panel.active .info-card > p,
-.tab-panel.active .location-card .address-text {
-  animation: revealUp 0.8s var(--ease-apple-spring) 0.32s both;
-}
-
-.tab-panel.active .pillars-row,
-.tab-panel.active .contact-meta-list,
-.tab-panel.active .location-card .map-frame {
-  animation: revealUp 0.8s var(--ease-apple-spring) 0.4s both;
-}
-
-.tab-panel.active .contact-action-stack,
-.tab-panel.active .location-card .btn {
-  animation: revealUp 0.8s var(--ease-apple-spring) 0.48s both;
+  animation: revealCard 0.58s var(--ease-apple-spring) 0.14s both;
 }
 
 /* ==================== iOS LIQUID GLASS FLOATING TOP BRAND PILL ==================== */
@@ -379,6 +366,8 @@ img {
   border: 1px solid var(--nav-glass-border);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-liquid);
+  transform: translateZ(0);
+  will-change: transform;
   animation: topbarDropIn 0.8s var(--ease-apple-spring) both;
 }
 
@@ -479,7 +468,7 @@ img {
   flex-shrink: 0;
 }
 
-/* Liquid Glass Topbar Share Button */
+/* Frosted Topbar Share Button (No Nested Blur Pass) */
 .topbar-share-btn {
   display: inline-flex;
   align-items: center;
@@ -488,8 +477,6 @@ img {
   width: 42px;
   height: 42px;
   background: var(--glass-sub-bg);
-  backdrop-filter: blur(14px) saturate(180%);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
   color: var(--green-dark);
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 50%;
@@ -522,7 +509,7 @@ img {
   stroke: var(--green-dark);
 }
 
-/* Liquid Glass Topbar Cart Trigger Button */
+/* Frosted Topbar Cart Trigger Button (No Nested Blur Pass) */
 .cart-trigger-btn {
   display: inline-flex;
   align-items: center;
@@ -532,8 +519,6 @@ img {
   height: 42px;
   padding-inline: 16px;
   background: var(--glass-sub-bg);
-  backdrop-filter: blur(14px) saturate(180%);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
   color: var(--green-dark);
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: var(--radius-pill);
@@ -621,17 +606,17 @@ img {
 }
 
 .tab-panel.active.slide-next {
-  animation: tabSlideNext 0.56s var(--ease-apple-spring) both;
+  animation: tabSlideNext 0.42s var(--ease-apple-spring) both;
 }
 
 .tab-panel.active.slide-prev {
-  animation: tabSlidePrev 0.56s var(--ease-apple-spring) both;
+  animation: tabSlidePrev 0.42s var(--ease-apple-spring) both;
 }
 
 @keyframes tabSlideNext {
   from {
     opacity: 0;
-    transform: translate3d(34px, 0, 0);
+    transform: translate3d(26px, 0, 0);
   }
   to {
     opacity: 1;
@@ -642,7 +627,7 @@ img {
 @keyframes tabSlidePrev {
   from {
     opacity: 0;
-    transform: translate3d(-34px, 0, 0);
+    transform: translate3d(-26px, 0, 0);
   }
   to {
     opacity: 1;
@@ -678,9 +663,7 @@ img {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--orange-primary);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(200, 75, 17, 0.13) 100%);
-  backdrop-filter: blur(12px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(200, 75, 17, 0.13) 100%);
   border: 1px solid rgba(255, 255, 255, 0.85);
   padding: 4px 12px;
   border-radius: var(--radius-pill);
@@ -726,8 +709,6 @@ img {
 
 .btn-outline {
   background: var(--glass-sub-bg);
-  backdrop-filter: blur(14px) saturate(180%);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
   color: var(--orange-primary);
   border: 1px solid rgba(200, 75, 17, 0.34);
   box-shadow:
@@ -759,7 +740,7 @@ img {
   color: var(--text-main);
 }
 
-/* Liquid Glass Forms */
+/* Optimized Forms (No Nested Blur Pass — Fixes Contact Page Lag) */
 .form-group {
   display: flex;
   flex-direction: column;
@@ -782,17 +763,15 @@ img {
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: var(--radius-sm);
   background: var(--glass-sub-bg);
-  backdrop-filter: blur(14px) saturate(170%);
-  -webkit-backdrop-filter: blur(14px) saturate(170%);
   color: var(--text-main);
   box-shadow:
     inset 0 1px 2px rgba(13, 59, 18, 0.05),
     inset 0 -1px 0 rgba(255, 255, 255, 0.9),
     0 2px 6px rgba(13, 59, 18, 0.04);
   transition:
-    border-color 0.28s var(--ease-apple),
-    box-shadow 0.28s var(--ease-apple),
-    background 0.28s var(--ease-apple);
+    border-color 0.24s var(--ease-apple),
+    box-shadow 0.24s var(--ease-apple),
+    background 0.24s var(--ease-apple);
 }
 
 .form-group input:focus,
@@ -826,6 +805,7 @@ img {
   border: 1px solid var(--nav-glass-border);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-liquid);
+  will-change: transform;
   animation: bottomNavRiseIn 0.85s var(--ease-apple-spring) 0.15s both;
 }
 
@@ -943,8 +923,8 @@ img {
   inset: 0;
   z-index: 120;
   background: rgba(13, 28, 15, 0.3);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(135%);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1037,8 +1017,6 @@ img {
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.9);
   background: var(--glass-sub-bg);
-  backdrop-filter: blur(14px) saturate(180%);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
   color: var(--green-dark);
   display: inline-flex;
   align-items: center;
@@ -1101,8 +1079,8 @@ img {
   inset: 0;
   z-index: 110;
   background: rgba(13, 28, 15, 0.3);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(135%);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
   display: flex;
   justify-content: flex-end;
 }
@@ -1127,8 +1105,8 @@ img {
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.88) 0%,
-    rgba(249, 252, 249, 0.76) 50%,
-    rgba(255, 255, 255, 0.84) 100%
+    rgba(249, 252, 249, 0.78) 50%,
+    rgba(255, 255, 255, 0.86) 100%
   );
   backdrop-filter: var(--nav-glass-blur);
   -webkit-backdrop-filter: var(--nav-glass-blur);
@@ -1186,17 +1164,6 @@ img {
   .tab-panel.active .about-story-card,
   .tab-panel.active .info-card,
   .tab-panel.active .location-card,
-  .tab-panel.active .about-brand-banner,
-  .tab-panel.active .info-card h3,
-  .tab-panel.active .location-card h3,
-  .tab-panel.active .about-story-card > p,
-  .tab-panel.active .info-card > p,
-  .tab-panel.active .location-card .address-text,
-  .tab-panel.active .pillars-row,
-  .tab-panel.active .contact-meta-list,
-  .tab-panel.active .location-card .map-frame,
-  .tab-panel.active .contact-action-stack,
-  .tab-panel.active .location-card .btn,
   .tab-panel.active.slide-next,
   .tab-panel.active.slide-prev,
   .modal-backdrop.is-opening,
@@ -1317,8 +1284,6 @@ img {
   gap: 12px;
   padding: 12px;
   background: var(--glass-bg);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-glass);

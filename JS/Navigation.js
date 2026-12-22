@@ -241,3 +241,12 @@ const ZakNavigation = (() => {
     shareCurrentTab
   };
 })();
+
+/* Scroll smoothly to top when re-clicking the already-active bottom nav button */
+document.querySelectorAll(".bottom-pill-nav .nav-pill-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (btn.classList.contains("active") && window.scrollY > 10) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+});

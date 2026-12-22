@@ -15,8 +15,6 @@
 
 .filter-pill {
   background: var(--glass-sub-bg);
-  backdrop-filter: blur(18px) saturate(185%);
-  -webkit-backdrop-filter: blur(18px) saturate(185%);
   color: var(--text-muted);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-pill);
@@ -29,11 +27,11 @@
     inset 0 1px 0.5px rgba(255, 255, 255, 0.9);
   cursor: pointer;
   transition:
-    background 0.3s var(--ease-apple),
-    color 0.3s var(--ease-apple),
-    border-color 0.3s var(--ease-apple),
-    box-shadow 0.3s var(--ease-apple),
-    transform 0.25s var(--ease-apple);
+    background 0.26s var(--ease-apple),
+    color 0.26s var(--ease-apple),
+    border-color 0.26s var(--ease-apple),
+    box-shadow 0.26s var(--ease-apple),
+    transform 0.22s var(--ease-apple);
 }
 
 .filter-pill:hover {
@@ -66,14 +64,12 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-pill);
   background: var(--glass-sub-bg);
-  backdrop-filter: blur(18px) saturate(185%);
-  -webkit-backdrop-filter: blur(18px) saturate(185%);
   font-family: var(--font-body);
   font-size: 0.88rem;
   box-shadow:
     0 4px 12px rgba(13, 59, 18, 0.06),
     inset 0 1px 0.5px rgba(255, 255, 255, 0.9);
-  transition: background 0.28s var(--ease-apple), border-color 0.28s var(--ease-apple);
+  transition: background 0.24s var(--ease-apple), border-color 0.24s var(--ease-apple);
 }
 
 .search-box input:focus {
@@ -98,7 +94,7 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 360px));
 }
 
-/* Liquid Glass Product Card: Silky Staggered On-Load & Filter Entrance */
+/* Liquid Glass Product Card with Paint Containment for 144Hz Smoothness */
 .product-card {
   display: flex;
   flex-direction: column;
@@ -111,12 +107,15 @@
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-glass);
   cursor: pointer;
-  animation: revealCard 0.85s var(--ease-apple-spring) calc(0.14s + var(--stagger-index, 0) * 90ms) both;
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: 360px;
+  animation: revealCard 0.65s var(--ease-apple-spring) calc(0.08s + var(--stagger-index, 0) * 60ms) both;
   transition:
-    box-shadow 0.34s var(--ease-apple),
-    border-color 0.34s var(--ease-apple),
-    background 0.34s var(--ease-apple),
-    transform 0.34s var(--ease-apple);
+    box-shadow 0.28s var(--ease-apple),
+    border-color 0.28s var(--ease-apple),
+    background 0.28s var(--ease-apple),
+    transform 0.28s var(--ease-apple);
 }
 
 .product-card:hover {
@@ -158,12 +157,11 @@
   object-position: center;
   border-radius: 10px;
   filter: drop-shadow(0 12px 18px rgba(13, 59, 18, 0.18));
-  transition: transform 0.5s var(--ease-apple), filter 0.4s var(--ease-apple);
+  transition: transform 0.42s var(--ease-apple);
 }
 
 .product-card:hover .product-image {
   transform: translateY(-4px) scale(1.04);
-  filter: drop-shadow(0 16px 22px rgba(13, 59, 18, 0.24));
 }
 
 .product-image.is-fallback {
@@ -173,6 +171,7 @@
   filter: none;
 }
 
+/* Frosted Badges & Share Buttons (No Nested Blur Pass Inside Blurred Cards) */
 .product-category-badge {
   position: absolute;
   top: 10px;
@@ -183,10 +182,8 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--green-dark);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.48) 100%);
-  backdrop-filter: blur(14px) saturate(190%);
-  -webkit-backdrop-filter: blur(14px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   padding: 4px 11px;
   border-radius: var(--radius-pill);
   box-shadow:
@@ -194,7 +191,6 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-/* Liquid Glass Share Button on Product Card */
 .product-card-share-btn {
   position: absolute;
   top: 10px;
@@ -203,10 +199,8 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.48) 100%);
-  backdrop-filter: blur(14px) saturate(190%);
-  -webkit-backdrop-filter: blur(14px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%);
   color: var(--green-dark);
   display: inline-flex;
   align-items: center;
@@ -215,7 +209,7 @@
   box-shadow:
     0 3px 10px rgba(13, 59, 18, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  transition: background 0.28s var(--ease-apple), color 0.28s var(--ease-apple), transform 0.28s var(--ease-apple);
+  transition: background 0.24s var(--ease-apple), color 0.24s var(--ease-apple), transform 0.24s var(--ease-apple);
 }
 
 .product-card-share-btn:hover {
@@ -294,7 +288,7 @@
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-glass);
   color: var(--text-muted);
-  animation: revealCard 0.8s var(--ease-apple-spring) 0.1s both;
+  animation: revealCard 0.65s var(--ease-apple-spring) 0.08s both;
 }
 
 /* ==================== PRODUCT DETAIL MODAL (UNIFIED STICKY SCROLL) ==================== */
@@ -305,12 +299,12 @@
 }
 
 #productDetailModal.is-opening {
-  animation: detailBackdropIn 0.46s var(--ease-apple) forwards;
+  animation: detailBackdropIn 0.42s var(--ease-apple) forwards;
 }
 
 #productDetailModal.is-closing {
   pointer-events: none;
-  animation: detailBackdropOut 0.36s var(--ease-apple) forwards;
+  animation: detailBackdropOut 0.32s var(--ease-apple) forwards;
 }
 
 .product-detail-card {
@@ -328,11 +322,11 @@
 }
 
 #productDetailModal.is-opening .product-detail-card {
-  animation: detailZoomIn 0.48s var(--ease-apple) forwards;
+  animation: detailZoomIn 0.44s var(--ease-apple) forwards;
 }
 
 #productDetailModal.is-closing .product-detail-card {
-  animation: detailZoomOut 0.36s var(--ease-apple) forwards;
+  animation: detailZoomOut 0.32s var(--ease-apple) forwards;
 }
 
 @keyframes detailBackdropIn {
@@ -386,8 +380,8 @@
   gap: 12px;
   padding: 14px 18px 8px;
   transition:
-    background 0.4s var(--ease-apple),
-    border-color 0.4s var(--ease-apple);
+    background 0.34s var(--ease-apple),
+    border-color 0.34s var(--ease-apple);
   border-bottom: 1px solid transparent;
 }
 
@@ -397,10 +391,8 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--green-dark);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.56) 100%);
-  backdrop-filter: blur(14px) saturate(190%);
-  -webkit-backdrop-filter: blur(14px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   padding: 6px 13px;
   border-radius: var(--radius-pill);
   box-shadow:
@@ -419,10 +411,8 @@
   height: 36px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.56) 100%);
-  backdrop-filter: blur(16px) saturate(190%);
-  -webkit-backdrop-filter: blur(16px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
   color: var(--green-dark);
   display: inline-flex;
   align-items: center;
@@ -431,7 +421,7 @@
   box-shadow:
     0 4px 12px rgba(13, 59, 18, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.98);
-  transition: background 0.26s var(--ease-apple), color 0.26s var(--ease-apple), transform 0.26s var(--ease-apple);
+  transition: background 0.24s var(--ease-apple), color 0.24s var(--ease-apple), transform 0.24s var(--ease-apple);
 }
 
 .detail-circle-btn:hover {
@@ -476,11 +466,11 @@
   border-bottom: 1px solid rgba(22, 101, 28, 0.12);
   pointer-events: none;
   transition:
-    background 0.34s var(--ease-apple),
-    border-color 0.34s var(--ease-apple);
+    background 0.3s var(--ease-apple),
+    border-color 0.3s var(--ease-apple);
 }
 
-/* Dynamic Popup Image — Pure GPU Transform (Straight Center ↔ Top-Right) */
+/* Dynamic Popup Image — Pure GPU Transform Only */
 .detail-product-image {
   position: absolute;
   top: 5px;
@@ -492,13 +482,11 @@
   border-radius: 10px;
   transform-origin: top right;
   transform: translate3d(calc(188px - 50cqw), 0, 0) scale(1);
-  filter: drop-shadow(0 14px 22px rgba(13, 59, 18, 0.22));
+  filter: drop-shadow(0 12px 20px rgba(13, 59, 18, 0.22));
   z-index: 5;
   pointer-events: none;
-  will-change: transform, filter;
-  transition:
-    transform 0.46s var(--ease-apple),
-    filter 0.46s var(--ease-apple);
+  will-change: transform;
+  transition: transform 0.44s var(--ease-apple);
 }
 
 .detail-product-image.is-fallback {
@@ -515,7 +503,6 @@
 
 .product-detail-card.is-scrolled .detail-product-image {
   transform: translate3d(0, 8px, 0) scale(0.38);
-  filter: drop-shadow(0 10px 18px rgba(13, 59, 18, 0.26));
 }
 
 .product-detail-card.is-scrolled .detail-title-group {
@@ -525,8 +512,8 @@
 .product-detail-card.is-scrolled .detail-top-bar {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(255, 255, 255, 0.56) 100%
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.65) 100%
   );
   border-bottom-color: rgba(22, 101, 28, 0.1);
 }
@@ -638,11 +625,11 @@
   cursor: pointer;
   user-select: none;
   transition:
-    background 0.26s var(--ease-apple),
-    border-color 0.26s var(--ease-apple),
-    color 0.26s var(--ease-apple),
-    box-shadow 0.26s var(--ease-apple),
-    transform 0.22s var(--ease-apple);
+    background 0.24s var(--ease-apple),
+    border-color 0.24s var(--ease-apple),
+    color 0.24s var(--ease-apple),
+    box-shadow 0.24s var(--ease-apple),
+    transform 0.2s var(--ease-apple);
 }
 
 .size-radio-option:hover {
@@ -666,7 +653,7 @@
   display: grid;
   place-content: center;
   flex-shrink: 0;
-  transition: border-color 0.22s var(--ease-apple), background-color 0.22s var(--ease-apple);
+  transition: border-color 0.2s var(--ease-apple), background-color 0.2s var(--ease-apple);
 }
 
 .size-radio-option input[type="radio"]::before {
@@ -676,7 +663,7 @@
   border-radius: 50%;
   background: #ffffff;
   transform: scale(0);
-  transition: transform 0.22s var(--ease-apple);
+  transition: transform 0.2s var(--ease-apple);
 }
 
 .size-radio-option.selected {
@@ -816,9 +803,7 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 130;
-  background: linear-gradient(180deg, rgba(22, 101, 28, 0.92) 0%, rgba(13, 59, 18, 0.96) 100%);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  background: linear-gradient(180deg, rgba(22, 101, 28, 0.94) 0%, rgba(13, 59, 18, 0.97) 100%);
   border: 1px solid rgba(255, 255, 255, 0.35);
   color: #ffffff;
   font-family: var(--font-heading);
@@ -830,7 +815,7 @@
     0 8px 24px rgba(13, 59, 18, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
   white-space: nowrap;
-  animation: toastSlideUp 0.38s var(--ease-apple);
+  animation: toastSlideUp 0.34s var(--ease-apple);
 }
 
 .share-toast[hidden] {
