@@ -50,19 +50,19 @@
   /* Bright iOS Liquid Glass Nav Tokens */
   --nav-glass-bg: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.74) 0%,
-    rgba(248, 252, 248, 0.52) 52%,
-    rgba(255, 255, 255, 0.64) 100%
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(248, 252, 248, 0.42) 48%,
+    rgba(255, 255, 255, 0.62) 100%
   );
-  --nav-glass-border: rgba(255, 255, 255, 0.85);
-  --nav-glass-blur: blur(26px) saturate(195%) brightness(1.08);
+  --nav-glass-border: rgba(255, 255, 255, 0.92);
+  --nav-glass-blur: blur(32px) saturate(210%) brightness(1.1);
   --shadow-liquid:
-    0 12px 30px rgba(13, 59, 18, 0.12),
-    0 3px 8px rgba(13, 59, 18, 0.06),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
-    inset 0 -1px 1px rgba(22, 101, 28, 0.12),
-    inset 1px 0 1px rgba(255, 255, 255, 0.65),
-    inset -1px 0 1px rgba(255, 255, 255, 0.65);
+    0 14px 36px rgba(13, 59, 18, 0.14),
+    0 4px 10px rgba(13, 59, 18, 0.06),
+    inset 0 2px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 2px rgba(22, 101, 28, 0.12),
+    inset 1.5px 0 1.5px rgba(255, 255, 255, 0.75),
+    inset -1.5px 0 1.5px rgba(255, 255, 255, 0.75);
 
   /* Custom Scrollbar Tokens */
   --scrollbar-track: rgba(232, 242, 233, 0.55);
@@ -388,10 +388,10 @@ img {
   inset: 0;
   border-radius: inherit;
   background: radial-gradient(
-    120% 85% at 50% -18%,
-    rgba(255, 255, 255, 0.86) 0%,
-    rgba(255, 255, 255, 0.18) 52%,
-    transparent 74%
+    125% 90% at 50% -18%,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.28) 48%,
+    transparent 72%
   );
   pointer-events: none;
   z-index: 0;
@@ -817,8 +817,8 @@ img {
   z-index: 50;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 10px;
+  gap: 4px;
+  padding: 6px 8px;
   overflow: hidden;
   background: var(--nav-glass-bg);
   backdrop-filter: var(--nav-glass-blur);
@@ -835,10 +835,10 @@ img {
   inset: 0;
   border-radius: inherit;
   background: radial-gradient(
-    115% 85% at 50% -22%,
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(255, 255, 255, 0.2) 54%,
-    transparent 76%
+    120% 90% at 50% -22%,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.3) 48%,
+    transparent 74%
   );
   pointer-events: none;
   z-index: 0;
@@ -847,20 +847,20 @@ img {
 /* Glossy Liquid Glass Active Pill Slider */
 .nav-active-slider {
   position: absolute;
-  top: 7px;
+  top: 6px;
   left: 0;
   height: 44px;
   border-radius: var(--radius-pill);
   background: linear-gradient(
     180deg,
-    rgba(30, 128, 38, 0.94) 0%,
+    rgba(30, 128, 38, 0.92) 0%,
     rgba(18, 86, 24, 0.96) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.56);
   box-shadow:
     0 6px 18px rgba(13, 59, 18, 0.28),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.56),
-    inset 0 -1.5px 2px rgba(7, 36, 10, 0.35);
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.62),
+    inset 0 -1.5px 2px rgba(7, 36, 10, 0.38);
   pointer-events: none;
   z-index: 0;
   transition:
@@ -876,7 +876,7 @@ img {
   justify-content: center;
   gap: 8px;
   height: 44px;
-  padding: 0 18px;
+  padding: 0 16px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: transparent;
@@ -1531,31 +1531,51 @@ img {
 
   .bottom-pill-nav {
     bottom: calc(22px + env(safe-area-inset-bottom, 0px));
-    padding: 7px 10px;
-    gap: 8px;
+    width: min(296px, calc(100% - 28px));
+    padding: 4px 5px;
+    gap: 1px;
   }
 
   .nav-active-slider {
+    top: 4px;
     height: 42px;
   }
 
   .nav-pill-btn {
-    width: 42px;
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
     height: 42px;
-    padding: 0;
+    padding: 4px 2px;
+  }
+
+  .nav-pill-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .nav-logo-icon {
+    width: 18px;
+    height: 18px;
   }
 
   .nav-pill-btn .nav-label {
-    display: none;
+    display: block;
+    font-size: 0.62rem;
+    line-height: 1;
   }
 
   .nav-pill-btn.active {
-    width: auto;
-    padding: 0 18px;
+    flex: 1.4 1 0;
+    flex-direction: row;
+    gap: 5px;
+    padding: 0 6px;
   }
 
   .nav-pill-btn.active .nav-label {
-    display: inline;
+    font-size: 0.76rem;
+    line-height: 1;
   }
 }
 
