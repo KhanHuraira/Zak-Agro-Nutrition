@@ -538,19 +538,59 @@
   padding: 18px 24px 22px;
 }
 
-.detail-title-group {
-  transition: padding-right 0.42s var(--ease-apple);
+/* GPU Slide-and-Fade Text Morph (Zero Line-Break Reflow Jitter) */
+.detail-title-group h2,
+.detail-title-group .detail-tagline {
+  will-change: transform, opacity;
+  animation: detailTextExpand 0.42s var(--ease-apple) both;
+}
+
+.detail-title-group .detail-tagline {
+  animation-delay: 40ms;
+}
+
+.product-detail-card.is-scrolled .detail-title-group h2,
+.product-detail-card.is-scrolled .detail-title-group .detail-tagline {
+  animation: detailTextCompact 0.46s var(--ease-apple) both;
+}
+
+.product-detail-card.is-scrolled .detail-title-group .detail-tagline {
+  animation-delay: 45ms;
+}
+
+@keyframes detailTextCompact {
+  0% {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes detailTextExpand {
+  0% {
+    opacity: 0.15;
+    transform: translate3d(-12px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .detail-content h2 {
   text-align: left;
   font-size: 1.38rem;
+  text-wrap: balance;
   margin-bottom: 6px;
 }
 
 .detail-tagline {
   font-size: 0.92rem;
   color: var(--text-muted);
+  text-wrap: pretty;
   margin-bottom: 16px;
 }
 
@@ -814,14 +854,17 @@
   #productDetailModal.is-opening,
   #productDetailModal.is-closing,
   #productDetailModal.is-opening .product-detail-card,
-  #productDetailModal.is-closing .product-detail-card {
+  #productDetailModal.is-closing .product-detail-card,
+  .detail-title-group h2,
+  .detail-title-group .detail-tagline,
+  .product-detail-card.is-scrolled .detail-title-group h2,
+  .product-detail-card.is-scrolled .detail-title-group .detail-tagline {
     animation: none;
   }
 
   .detail-top-bar,
   .detail-sticker-stage,
-  .detail-product-image,
-  .detail-title-group {
+  .detail-product-image {
     transition: none;
   }
 }
